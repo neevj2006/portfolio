@@ -146,10 +146,6 @@ export default function Home() {
               sizes="(max-width: 780px) 220px, 280px"
             />
           </div>
-          <div className="portrait-meta">
-            <span>B.S. Computer Engineering</span>
-            <span>Boston University</span>
-          </div>
         </div>
 
         <div className="hero-proof" aria-label="Education facts">

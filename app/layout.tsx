@@ -8,7 +8,7 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const title = "Neev Jain | Machine Learning & Full-Stack Portfolio";
+const title = "Neev Jain";
 const description =
   "Neev Jain is a Boston University computer engineering student. Explore machine learning and full-stack projects in fraud detection, code review, and Formula 1 forecasting.";
 
