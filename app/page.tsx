@@ -9,9 +9,9 @@ const featuredProjects = [
     index: "01",
     eyebrow: "Temporal graphs / fraud investigation",
     title: "FraudGraph",
-    metric: "GRAPH",
-    metricLabel: "transaction evidence",
-    description: "A temporal graph fraud-investigation workbench trained on 590,540 IEEE-CIS transactions with chronological splits. XGBoost reached 0.1262 test AP and 33% precision at the top 100 alerts. Analysts can rank alerts, trace shared infrastructure, and export auditable cases.",
+    metric: "33%",
+    metricLabel: "precision on the top 100 alerts",
+    description: "A fraud investigation workbench for 590,000 IEEE-CIS transactions. The model reached 33% precision on the top 100 alerts. Analysts can trace connections through shared-entity graphs, record decisions in access-controlled cases, and export an audit trail.",
     tags: [
       "Python",
       "GraphSAGE",
@@ -32,9 +32,9 @@ const featuredProjects = [
     index: "02",
     eyebrow: "Code review / evidence retrieval",
     title: "SpecGuard",
-    metric: "CITED",
-    metricLabel: "file-and-line evidence",
-    description: "Reviews JavaScript and TypeScript pull requests against written requirements, citing file-and-line evidence through hybrid BM25 and vector retrieval. Import-graph boosts raised retrieval MRR from 0.625 to 1.0 on a held-out benchmark. It abstains when it can't verify a claim.",
+    metric: "~30",
+    metricLabel: "pull requests checked per week",
+    description: "A pull request review tool adopted by three companies, with a GitHub App, CLI, and Next.js workspace. It checks changes against editable requirements and validates source citations using syntax-aware chunks and hybrid BM25 and vector retrieval. Review history, notes, and JSON exports preserve an audit trail.",
     tags: [
       "Python",
       "TypeScript",
@@ -43,9 +43,9 @@ const featuredProjects = [
       "BM25"
     ],
     facts: [
-      { label: "Retrieval", value: "BM25 + hybrid" },
+      { label: "Retrieval", value: "BM25 + vector" },
       { label: "Scope", value: "JS + TypeScript" },
-      { label: "Status", value: "Working prototype" }
+      { label: "Adoption", value: "3 companies" }
     ],
     githubHref: "https://github.com/neevj2006/SpecGuard",
     sourceLabel: "Source & setup",
@@ -55,9 +55,9 @@ const featuredProjects = [
     index: "03",
     eyebrow: "Monitoring / incident response",
     title: "DevRelay",
-    metric: "201",
-    metricLabel: "automated checks",
-    description: "A multi-tenant monitoring and incident-response application with policy-based checks, public status pages, and retry-safe notifications. Covered by 201 automated checks: 113 unit tests, 75 integration tests, and 13 Chromium scenarios. Explore the hosted demo with seeded data.",
+    metric: "15+",
+    metricLabel: "engineers across 3 companies",
+    description: "A multi-tenant monitoring and incident-response app for HTTP, TLS, and DNS, with live status pages, deduplicated emails, and signed webhooks. At SeamsFriendly it enabled outage detection in under an hour after a prior outage went unnoticed for 12 hours.",
     tags: [
       "Next.js",
       "NestJS",
@@ -81,7 +81,7 @@ const featuredProjects = [
     title: "F1 Race Predictor",
     metric: "0.754",
     metricLabel: "mean Spearman · 5 test races",
-    description: "A research MVP that predicts Formula 1 finishing orders before the weekend and after qualifying. The post-qualifying model averaged 0.754 Spearman correlation across five held-out 2026 races, rounds 7-11; rounds 1-6 were used for model selection. 2.84-position mean absolute error, with 10,000 Monte Carlo simulations per race.",
+    description: "A Formula 1 forecasting pipeline built on 81 races, 1,640 driver-race records, and 29 features. It runs 10,000 Monte Carlo simulations per race to estimate finish order and win, podium, top-10, and DNF probabilities. On five held-out 2026 races, the post-qualifying model reached 0.754 mean Spearman correlation and a mean absolute error of 2.84 positions.",
     tags: [
       "Python",
       "FastF1",
@@ -109,7 +109,7 @@ const archiveProjects = [
   {
     name: "TransitPulse",
     category: "Transit data / full-stack",
-    detail: "An MBTA transit application built around static GTFS imports, GTFS-Realtime polling, feed diagnostics, and Server-Sent Events. Achieves a 74% Redis cache hit rate, with live feeds polled every 60 seconds and 1.0s First Contentful Paint. Its interface distinguishes scheduled, live, and uncertain information. Explore routes, stops, and the map in the hosted demo.",
+    detail: "An MBTA progressive web app with a FastAPI backend, versioned GTFS imports, and live feeds polled every 60 seconds. It falls back to schedules when live feeds are stale and reports delay percentiles, on-time performance, and missed-transfer risk. The Redis cache hit rate reached 74%. Lighthouse measured a 1.0s First Contentful Paint and 0.006 Cumulative Layout Shift.",
     githubHref: "https://github.com/neevj2006/TransitPulse",
     demoHref: "https://transit-pulse-web.vercel.app"
   },
@@ -127,6 +127,7 @@ const skills = {
     "pandas / NumPy",
     "scikit-learn",
     "PyTorch",
+    "TensorFlow",
     "GraphSAGE / XGBoost",
     "Model evaluation",
     "BM25 / vector retrieval",
@@ -141,7 +142,8 @@ const skills = {
     "PostgreSQL / Prisma",
     "Redis / BullMQ",
     "WebSockets / SSE",
-    "Vitest / Playwright"
+    "Jest / Playwright",
+    "Docker / AWS"
   ]
 };
 
@@ -556,12 +558,12 @@ export default function Home() {
           <article>
             <div className="timeline-date">May 2026 - Aug 2026</div>
             <div><span>SportsExcitement · Remote</span><h3>Software Engineering Intern</h3></div>
-            <p>Built authenticated search, editable profiles, and a School Finder in Next.js for a pre-launch student-athlete platform. Implemented Express/Prisma mentorship APIs and added 43 Jest, React Testing Library, and Supertest tests.</p>
+            <p>Built authenticated search, editable profiles, and a School Finder in Next.js for a pre-launch athlete platform. Shipped Express/Prisma APIs for mentorship. Fixed a login and OTP issue that blocked signups, improved eight authentication workflows, and cut reported errors by about 40%. Added 43 Jest, React Testing Library, and Supertest tests.</p>
           </article>
           <article>
             <div className="timeline-date">May 2025 - Apr 2026</div>
             <div><span>SeamsFriendly · Remote</span><h3>AI &amp; Machine Learning Intern</h3></div>
-            <p>Built a Next.js/PostgreSQL order management system that replaced Make and Google Sheets, cutting order-to-shipment time by 30%. Audited 71 Make scenarios and moved the workflows we kept to n8n, eliminating 60K Make operations a month. Rebuilt the Shopify storefront in Next.js.</p>
+            <p>Built a Next.js/PostgreSQL order management system that cut turnaround time by 30%. Audited 71 Make scenarios and migrated retained workflows to n8n, eliminating 60,000 Make operations per month. Integrated four webhook sources and 17 background jobs, and replaced Shopify with a custom storefront and CMS while retaining payments.</p>
           </article>
           <article>
             <div className="timeline-date">Expected Dec 2027</div>
