@@ -1,122 +1,54 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { animate, stagger } from "animejs";
 
 const featuredProjects = [
   {
-    index: "01",
-    eyebrow: "Temporal graphs / fraud investigation",
-    title: "FraudGraph",
-    metric: "33%",
-    metricLabel: "precision on the top 100 alerts",
-    description: "A fraud investigation workbench for 590,000 IEEE-CIS transactions. The model reached 33% precision on the top 100 alerts. Analysts can trace connections through shared-entity graphs, record decisions in access-controlled cases, and export an audit trail.",
-    tags: [
-      "Python",
-      "GraphSAGE",
-      "XGBoost",
-      "FastAPI",
-      "Next.js"
-    ],
-    facts: [
-      { label: "Model", value: "GraphSAGE + XGBoost" },
-      { label: "App", value: "FastAPI + Next.js" },
-      { label: "Status", value: "Benchmarked" }
-    ],
-    githubHref: "https://github.com/neevj2006/FraudGraph",
-    sourceLabel: "Source & setup",
-    tone: "cyan"
-  },
-  {
-    index: "02",
-    eyebrow: "Code review / evidence retrieval",
-    title: "SpecGuard",
-    metric: "~30",
-    metricLabel: "pull requests checked per week",
-    description: "A pull request review tool adopted by three companies, with a GitHub App, CLI, and Next.js workspace. It checks changes against editable requirements and validates source citations using syntax-aware chunks and hybrid BM25 and vector retrieval. Review history, notes, and JSON exports preserve an audit trail.",
-    tags: [
-      "Python",
-      "TypeScript",
-      "FastAPI",
-      "Next.js",
-      "BM25"
-    ],
-    facts: [
-      { label: "Retrieval", value: "BM25 + vector" },
-      { label: "Scope", value: "JS + TypeScript" },
-      { label: "Adoption", value: "3 companies" }
-    ],
-    githubHref: "https://github.com/neevj2006/SpecGuard",
-    sourceLabel: "Source & setup",
-    tone: "coral"
-  },
-  {
-    index: "03",
-    eyebrow: "Monitoring / incident response",
     title: "DevRelay",
-    metric: "15+",
-    metricLabel: "engineers across 3 companies",
-    description: "A multi-tenant monitoring and incident-response app for HTTP, TLS, and DNS, with live status pages, deduplicated emails, and signed webhooks. At SeamsFriendly it enabled outage detection in under an hour after a prior outage went unnoticed for 12 hours.",
-    tags: [
-      "Next.js",
-      "NestJS",
-      "PostgreSQL",
-      "Redis / BullMQ",
-      "QStash"
-    ],
-    facts: [
-      { label: "Stack", value: "Next.js + NestJS" },
-      { label: "Tests", value: "201 checks" },
-      { label: "Status", value: "Live demo" }
-    ],
+    result: "Outage detection in under an hour at SeamsFriendly",
+    description: "I built a monitoring and incident-response app with live status pages. Deduplicated emails and signed webhooks address repeat alerts and notification integrity; a previous outage had gone unnoticed for 12 hours.",
     githubHref: "https://github.com/neevj2006/DevRelay",
-    sourceLabel: "Source & setup",
-    tone: "violet",
     demoHref: "https://devrelay-delta.vercel.app/"
   },
   {
-    index: "04",
-    eyebrow: "Race forecasting / model evaluation",
-    title: "F1 Race Predictor",
-    metric: "0.754",
-    metricLabel: "mean Spearman · 5 test races",
-    description: "A Formula 1 forecasting pipeline built on 81 races, 1,640 driver-race records, and 29 features. It runs 10,000 Monte Carlo simulations per race to estimate finish order and win, podium, top-10, and DNF probabilities. On five held-out 2026 races, the post-qualifying model reached 0.754 mean Spearman correlation and a mean absolute error of 2.84 positions.",
-    tags: [
-      "Python",
-      "FastF1",
-      "Ranking models",
-      "Race simulation"
-    ],
-    facts: [
-      { label: "Models", value: "Ranking + simulation" },
-      { label: "Result", value: "0.754 Spearman · 5 races" },
-      { label: "Status", value: "Research MVP" }
-    ],
-    githubHref: "https://github.com/neevj2006/F1_Race_Predictor",
-    sourceLabel: "Source & results",
-    tone: "coral"
+    title: "TransitPulse",
+    result: "74% Redis cache hit rate",
+    description: "I built an MBTA app for routes, arrivals, and transfer risk. When live feeds go stale, it falls back to schedules and makes the data source clear, so riders can judge the arrival information.",
+    githubHref: "https://github.com/neevj2006/TransitPulse",
+    demoHref: "https://transit-pulse-web.vercel.app"
+  },
+  {
+    title: "SpecGuard",
+    result: "Used by three companies for about 30 pull requests a week",
+    description: "I built a tool that reviews pull requests against written requirements. Syntax-aware retrieval and source-citation validation keep findings tied to verifiable code; it abstains when evidence is missing.",
+    githubHref: "https://github.com/neevj2006/SpecGuard",
+    demoHref: undefined
+  },
+  {
+    title: "FraudGraph",
+    result: "33% precision on the top 100 alerts",
+    description: "I built a fraud-investigation workbench with model-ranked alerts and shared-entity graphs. Chronological splits separate training from later transactions, while case histories and exports make analyst decisions auditable.",
+    githubHref: "https://github.com/neevj2006/FraudGraph",
+    demoHref: undefined
   }
 ];
 
 const archiveProjects = [
   {
+    name: "F1 Race Predictor",
+    detail: "I built a race-forecasting pipeline with 10,000 simulations per race. Separating model selection from five held-out races kept evaluation independent; mean finish-position error was 2.84 positions.",
+    githubHref: "https://github.com/neevj2006/F1_Race_Predictor"
+  },
+  {
     name: "Gideon",
-    category: "Local assistant / voice + CLI",
-    detail: "A Windows personal assistant with voice and command-line interfaces, direct command handling, reminders, and SQLite storage. Uses a quantized 1.5B-parameter local LLM through Ollama and an Android bridge secured with HMAC-SHA256, with optional OpenAI or OpenRouter fallback. Runs locally; setup is in the repository.",
+    detail: "I built a Windows voice and CLI assistant around a quantized 1.5B-parameter local model. An HMAC-SHA256-secured Android bridge authenticates commands between devices.",
     githubHref: "https://github.com/neevj2006/Gideon"
   },
   {
-    name: "TransitPulse",
-    category: "Transit data / full-stack",
-    detail: "An MBTA progressive web app with a FastAPI backend, versioned GTFS imports, and live feeds polled every 60 seconds. It falls back to schedules when live feeds are stale and reports delay percentiles, on-time performance, and missed-transfer risk. The Redis cache hit rate reached 74%. Lighthouse measured a 1.0s First Contentful Paint and 0.006 Cumulative Layout Shift.",
-    githubHref: "https://github.com/neevj2006/TransitPulse",
-    demoHref: "https://transit-pulse-web.vercel.app"
-  },
-  {
     name: "Vehicle Speed Detection",
-    category: "Computer vision / video tracking",
-    detail: "A recorded-video workflow using YOLOv8, DeepSORT, and OpenCV to detect and track vehicles, then estimate speed from pixel displacement and a perspective-based pixel-to-meter conversion. Built for Google Colab.",
+    detail: "I built a video workflow to track vehicles and estimate their speed. A perspective-based pixel-to-meter conversion accounts for changing scale across the frame; the workflow runs in Google Colab.",
     githubHref: "https://github.com/neevj2006/Vehicle_Speed_Detection"
   }
 ];
@@ -147,200 +79,12 @@ const skills = {
   ]
 };
 
-function NetworkField() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let width = 0;
-    let height = 0;
-    let animation = 0;
-    const pointer = { x: -1000, y: -1000 };
-    const nodes = Array.from({ length: 42 }, (_, index) => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.00016,
-      vy: (Math.random() - 0.5) * 0.00016,
-      accent: index % 13 === 0,
-    }));
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width * ratio;
-      canvas.height = height * ratio;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
-    };
-
-    const draw = () => {
-      context.clearRect(0, 0, width, height);
-      nodes.forEach((node) => {
-        if (!reduced) {
-          node.x += node.vx;
-          node.y += node.vy;
-          if (node.x < 0 || node.x > 1) node.vx *= -1;
-          if (node.y < 0 || node.y > 1) node.vy *= -1;
-        }
-      });
-
-      for (let a = 0; a < nodes.length; a += 1) {
-        const nodeA = nodes[a];
-        const ax = nodeA.x * width;
-        const ay = nodeA.y * height;
-        for (let b = a + 1; b < nodes.length; b += 1) {
-          const nodeB = nodes[b];
-          const bx = nodeB.x * width;
-          const by = nodeB.y * height;
-          const distance = Math.hypot(ax - bx, ay - by);
-          if (distance < 150) {
-            context.beginPath();
-            context.moveTo(ax, ay);
-            context.lineTo(bx, by);
-            context.strokeStyle = `rgba(86, 230, 225, ${0.13 * (1 - distance / 150)})`;
-            context.lineWidth = 0.7;
-            context.stroke();
-          }
-        }
-        const pointerDistance = Math.hypot(ax - pointer.x, ay - pointer.y);
-        if (pointerDistance < 190) {
-          context.beginPath();
-          context.moveTo(ax, ay);
-          context.lineTo(pointer.x, pointer.y);
-          context.strokeStyle = `rgba(255, 118, 95, ${0.32 * (1 - pointerDistance / 190)})`;
-          context.stroke();
-        }
-        context.beginPath();
-        context.arc(ax, ay, nodeA.accent ? 2.8 : 1.2, 0, Math.PI * 2);
-        context.fillStyle = nodeA.accent ? "#ff765f" : "rgba(242, 236, 217, .68)";
-        context.fill();
-      }
-      if (!reduced) animation = window.requestAnimationFrame(draw);
-    };
-
-    resize();
-    draw();
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onPointerMove);
-    return () => {
-      window.cancelAnimationFrame(animation);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", onPointerMove);
-    };
-  }, []);
-
-  return <canvas className="network-field" ref={canvasRef} aria-hidden="true" />;
-}
-
 function ArrowIcon() {
   return <span aria-hidden="true">↗</span>;
 }
 
 export default function Home() {
   const [skillMode, setSkillMode] = useState<keyof typeof skills>("intelligence");
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const animeAnimations: Array<{ revert: () => void }> = [];
-    const revealVisibleBlocks = () => {
-      document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => {
-        if (element.dataset.animated === "true") return;
-        const bounds = element.getBoundingClientRect();
-        if (bounds.top > window.innerHeight * 0.88 || bounds.bottom < 0) return;
-        element.dataset.animated = "true";
-        if (reducedMotion) {
-          element.classList.add("is-visible");
-          return;
-        }
-        animeAnimations.push(
-          animate(element, {
-            opacity: { from: 0, to: 1 },
-            y: { from: "2.5rem", to: 0 },
-            clipPath: {
-              from: "inset(0 100% 0 0)",
-              to: "inset(0 0% 0 0)",
-            },
-            duration: 950,
-            ease: "outExpo",
-            onComplete: () => {
-              element.classList.add("is-visible");
-              element.style.removeProperty("opacity");
-              element.style.removeProperty("transform");
-              element.style.removeProperty("clip-path");
-            },
-          }),
-        );
-      });
-    };
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      root.style.setProperty("--scroll-progress", `${max > 0 ? (window.scrollY / max) * 100 : 0}%`);
-      revealVisibleBlocks();
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    if (!reducedMotion) {
-      animeAnimations.push(
-        animate(".hero h1 > span", {
-          opacity: { from: 0 },
-          y: { from: "85%" },
-          rotate: { from: "3deg" },
-          delay: stagger(90),
-          duration: 1050,
-          ease: "outExpo",
-        }),
-        animate(".hero-eyebrow, .hero-role, .hero-tagline, .hero-intro, .hero-actions", {
-          opacity: { from: 0 },
-          y: { from: "1.5rem" },
-          delay: stagger(110, { start: 220 }),
-          duration: 800,
-          ease: "outExpo",
-        }),
-        animate(".portrait-stage", {
-          opacity: { from: 0 },
-          scale: { from: 0.86 },
-          rotate: { from: "4deg" },
-          duration: 1250,
-          delay: 180,
-          ease: "outExpo",
-        }),
-        animate(".scan-beam", {
-          x: { from: "-120%", to: "250%" },
-          duration: 4200,
-          loop: true,
-          ease: "linear",
-        }),
-        animate(".data-label", {
-          opacity: { from: 0.35, to: 1 },
-          y: { from: "-.35rem", to: ".35rem" },
-          delay: stagger(240),
-          duration: 1800,
-          loop: true,
-          alternate: true,
-          ease: "inOutSine",
-        }),
-      );
-    }
-
-    return () => {
-      animeAnimations.forEach((animation) => animation.revert());
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -357,24 +101,9 @@ export default function Home() {
     };
   }, [skillMode]);
 
-  const tilt = (event: React.PointerEvent<HTMLElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const element = event.currentTarget;
-    const rect = element.getBoundingClientRect();
-    element.style.setProperty("--rx", `${((event.clientY - rect.top) / rect.height - 0.5) * -5}deg`);
-    element.style.setProperty("--ry", `${((event.clientX - rect.left) / rect.width - 0.5) * 7}deg`);
-  };
-
-  const resetTilt = (event: React.PointerEvent<HTMLElement>) => {
-    event.currentTarget.style.setProperty("--rx", "0deg");
-    event.currentTarget.style.setProperty("--ry", "0deg");
-  };
-
   return (
     <main>
       <a className="skip-link" href="#work">Skip to projects</a>
-      <div className="scroll-progress" aria-hidden="true" />
-      <NetworkField />
 
       <nav className="site-nav" aria-label="Portfolio navigation">
         <a className="monogram" href="#top" aria-label="Neev Jain, back to top">NJ<span>.</span></a>
@@ -383,7 +112,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
         </div>
-        <div>
+        <div className="nav-downloads">
           <a className="nav-resume" href="/Resume.pdf" download="Neev_Jain_AI_ML_Resume.pdf" aria-label="Download Neev Jain AI/ML resume">AI/ML resume <ArrowIcon /></a>{" "}
           <a className="nav-resume" href="/Resume-FullStack.pdf" download="Neev_Jain_FullStack_Resume.pdf" aria-label="Download Neev Jain full-stack resume">Full-stack resume <ArrowIcon /></a>
         </div>
@@ -391,11 +120,8 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <div className="eyebrow hero-eyebrow"><span className="live-dot" /> Boston University · Computer Engineering</div>
-          <h1>
-            <span>Neev</span>
-            <span>Jain</span>
-          </h1>
+          <div className="eyebrow hero-eyebrow">Boston University · Computer Engineering</div>
+          <h1>Neev Jain</h1>
           <div className="hero-role" aria-label="ML & Full-Stack Engineer">
             <span>ML</span><strong>&amp;</strong><span>Full-Stack Engineer</span>
           </div>
@@ -410,11 +136,6 @@ export default function Home() {
         </div>
 
         <div className="portrait-stage" aria-label="Portrait of Neev Jain">
-          <div className="portrait-grid" aria-hidden="true" />
-          <div className="scan-beam" aria-hidden="true" />
-          <div className="data-label data-label-one" aria-hidden="true"><span>01</span> Machine learning</div>
-          <div className="data-label data-label-two" aria-hidden="true"><span>02</span> Full-stack apps</div>
-          <div className="data-label data-label-three" aria-hidden="true"><span>03</span> Local AI tools</div>
           <div className="portrait-frame">
             <Image
               src="/neev-jain.jpeg"
@@ -422,17 +143,12 @@ export default function Home() {
               fill
               priority
               unoptimized
-              sizes="(max-width: 780px) 72vw, 390px"
+              sizes="(max-width: 780px) 220px, 280px"
             />
           </div>
           <div className="portrait-meta">
             <span>B.S. Computer Engineering</span>
             <span>Boston University</span>
-          </div>
-          <div className="impact-card">
-            <span>Engineering approach</span>
-            <strong>BUILD → TEST</strong>
-            <small>Code · evidence · clear limits</small>
           </div>
         </div>
 
@@ -443,93 +159,43 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="marquee" aria-hidden="true">
-        <div>PYTHON ✦ TYPESCRIPT ✦ MACHINE LEARNING ✦ NEXT.JS ✦ FASTAPI ✦ POSTGRESQL ✦ RETRIEVAL ✦ PYTHON ✦ TYPESCRIPT ✦ MACHINE LEARNING ✦</div>
-      </div>
-
       <section className="section work-section" id="work">
-        <header className="section-header" data-reveal>
-          <div><span className="section-number">01</span><span className="eyebrow">Selected projects</span></div>
-          <h2>Models, tools, and <em>the software</em> around them.</h2>
-        </header>
+        <header className="section-header"><h2>Projects</h2></header>
 
         <div className="featured-grid">
           {featuredProjects.map((project) => (
-            <article
-              className={`project-card ${project.tone}`}
-              key={project.title}
-              onPointerMove={tilt}
-              onPointerLeave={resetTilt}
-              data-index={project.index}
-              aria-label={project.title}
-              aria-describedby={`project-facts-${project.index} project-metric-${project.index} project-description-${project.index}`}
-              data-reveal
-            >
-              <div className="project-top"><span>{project.index}</span><span>{project.eyebrow}</span><ArrowIcon /></div>
-              <div className="project-visual" aria-hidden="true">
-                <div className="visual-grid" />
-                <div className="signal-path" id={`project-facts-${project.index}`}>
-                  {project.facts.map((fact) => (
-                    <div className="signal-step" key={fact.label}>
-                      <small>{fact.label}</small>
-                      <strong>{fact.value}</strong>
-                    </div>
-                  ))}
-                </div>
-                <div className="metric" id={`project-metric-${project.index}`}><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
-              </div>
-              <div className="project-copy">
-                <h3><a href={project.githubHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} source on GitHub`}>{project.title}</a></h3>
-                <p id={`project-description-${project.index}`}>{project.description}</p>
-                <ul>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-                <div className="project-actions">
-                  {project.demoHref ? (
-                    <a className="project-cta" href={project.demoHref} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${project.title} live demo`}>
-                      Live demo <ArrowIcon />
-                    </a>
-                  ) : null}
-                  <a className="project-cta" href={project.githubHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} source on GitHub`}>
-                    {project.sourceLabel} <ArrowIcon />
-                  </a>
-                </div>
+            <article className="project-card" key={project.title} aria-label={project.title}>
+              <h3><a href={project.githubHref} target="_blank" rel="noopener noreferrer">{project.title}</a></h3>
+              <p>{project.description}</p>
+              <p className="project-result"><span>Result</span>{project.result}</p>
+              <div className="project-actions">
+                {project.demoHref ? <a href={project.demoHref} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${project.title} demo`}>Demo <ArrowIcon /></a> : null}
+                <a href={project.githubHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>GitHub <ArrowIcon /></a>
               </div>
             </article>
           ))}
         </div>
-
-        <div className="archive" data-reveal>
-          <div className="archive-label"><span className="eyebrow">More projects</span><span>Code, setup, and demos</span></div>
-          {archiveProjects.map(({ name, category, detail, githubHref, demoHref }, index) => (
-            <article className="archive-row" key={name}>
-              <span>{String(index + 5).padStart(2, "0")}</span>
-              <h3><a href={githubHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${name} source on GitHub`}>{name}</a></h3>
-              <span>{category}</span>
-              <p>
-                {detail}
-                <br />
-                {demoHref ? (
-                  <a className="text-link" href={demoHref} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${name} live demo`}>Live demo <ArrowIcon /></a>
-                ) : (
-                  <a className="text-link" href={githubHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${name} source on GitHub`}>GitHub <ArrowIcon /></a>
-                )}
-              </p>
+        <div className="archive">
+          <h3>More projects</h3>
+          {archiveProjects.map((project) => (
+            <article className="archive-row" key={project.name}>
+              <h4>{project.name}</h4>
+              <p>{project.detail}</p>
+              <a className="text-link" href={project.githubHref} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} on GitHub`}>GitHub <ArrowIcon /></a>
             </article>
           ))}
         </div>
       </section>
 
       <section className="section about-section" id="about">
-        <header className="section-header compact" data-reveal>
-          <div><span className="section-number">02</span><span className="eyebrow">About &amp; skills</span></div>
-          <h2>Machine learning meets software engineering.</h2>
-        </header>
+        <header className="section-header"><h2>About</h2></header>
         <div className="about-grid">
-          <div className="about-statement" data-reveal>
+          <div className="about-statement">
             <p className="large-copy">I build models and the tools people use to work with them.</p>
             <p>I study Computer Engineering at Boston University with a machine learning concentration. My projects span fraud investigation, evidence-grounded code review, local voice tools, and real-time web applications. I am interested in internships where I can contribute across model evaluation, backend systems, and user-facing software.</p>
             <a className="text-link" href="mailto:neevj2006@gmail.com">Email me about an internship <ArrowIcon /></a>
           </div>
-          <div className="skill-lab" data-reveal>
+          <div className="skill-lab">
             <div className="skill-switch" role="group" aria-label="Technical skills">
               <button className={skillMode === "intelligence" ? "active" : ""} onClick={() => setSkillMode("intelligence")} aria-pressed={skillMode === "intelligence"}>AI / ML</button>
               <button className={skillMode === "interfaces" ? "active" : ""} onClick={() => setSkillMode("interfaces")} aria-pressed={skillMode === "interfaces"}>Full stack</button>
@@ -550,11 +216,8 @@ export default function Home() {
       </section>
 
       <section className="section experience-section" id="experience">
-        <header className="section-header compact" data-reveal>
-          <div><span className="section-number">03</span><span className="eyebrow">Experience &amp; education</span></div>
-          <h2>What I&apos;ve built and where I&apos;m learning.</h2>
-        </header>
-        <div className="timeline" data-reveal>
+        <header className="section-header"><h2>Experience</h2></header>
+        <div className="timeline">
           <article>
             <div className="timeline-date">May 2026 - Aug 2026</div>
             <div><span>SportsExcitement · Remote</span><h3>Software Engineering Intern</h3></div>
@@ -571,7 +234,7 @@ export default function Home() {
             <p>Machine learning concentration. GPA: 3.7/4.0. Dean&apos;s List.</p>
           </article>
         </div>
-        <div className="credentials" data-reveal>
+        <div className="credentials">
           <div><span className="eyebrow">Engineering practices</span></div>
           <article><span>Evaluation</span><h3>Report the limits</h3><p>Chronological test splits and scoped benchmark claims.</p></article>
           <article><span>Evidence</span><h3>Make work reviewable</h3><p>Source code, setup steps, and documented results.</p></article>
@@ -580,8 +243,8 @@ export default function Home() {
       </section>
 
       <section className="contact-section" id="contact">
-        <div className="contact-kicker" data-reveal><span className="live-dot" /> Summer 2027 internships · AI/ML + full stack</div>
-        <h2 data-reveal>Hiring for Summer 2027?<br /><em>Let&apos;s talk.</em></h2>
+        <h2>Contact</h2>
+        <p>Open to Summer 2027 internships in AI/ML and software engineering.</p>
         <a className="contact-email" href="mailto:neevj2006@gmail.com" aria-label="Email Neev Jain at neevj2006@gmail.com">neevj2006@gmail.com <ArrowIcon /></a>
         <div className="contact-links">
           <a href="https://www.linkedin.com/in/neevj2006" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowIcon /></a>

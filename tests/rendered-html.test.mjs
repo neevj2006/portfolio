@@ -42,7 +42,6 @@ test("uses the supplied student positioning and curated project lineup", async (
   assert.match(page, /TransitPulse/);
   assert.match(page, /https:\/\/github\.com\/neevj2006/);
   assert.match(page, /Engineering practices/);
-  assert.match(page, /BUILD → TEST/);
   assert.match(page, /SportsExcitement/);
   assert.match(page, /B\.S\. Computer Engineering/);
   assert.match(page, /Summer 2027/);
@@ -71,4 +70,17 @@ test("publishes the preferred URL and crawl files in the production build", asyn
   assert.ok(html.includes('"@type":"ProfilePage"'));
   assert.ok(robots.includes("Sitemap: https://neevjain.dev/sitemap.xml"));
   assert.ok(sitemap.includes("<loc>https://neevjain.dev/</loc>"));
+});
+
+
+test("renders the simplified portfolio and requested featured order", async () => {
+  const html = await readFile(new URL("../.next/server/app/index.html", import.meta.url), "utf8");
+  const cards = [...html.matchAll(/<article class="project-card" aria-label="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(cards, ["DevRelay", "TransitPulse", "SpecGuard", "FraudGraph"]);
+  for (const title of ["Projects", "About", "Experience", "Contact"]) {
+    assert.ok(html.includes(`<h2>${title}</h2>`));
+  }
+  assert.doesNotMatch(html, /class="(?:marquee|network-field|project-visual|scan-beam|cricket-section)"/);
+  assert.ok(html.includes('class="nav-links"'));
+  assert.ok(html.includes('src="/neev-jain.jpeg"'));
 });
