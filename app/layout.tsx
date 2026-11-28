@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
+import { siteUrl } from "./site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,43 +13,52 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host =
-    requestHeaders.get("x-forwarded-host") ??
-    requestHeaders.get("host") ??
-    "localhost:3000";
-  const protocol =
-    requestHeaders.get("x-forwarded-proto") ??
-    (host.startsWith("localhost") ? "http" : "https");
-  const base = new URL(`${protocol}://${host}`);
+const title = "Neev Jain | Machine Learning & Full-Stack Portfolio";
+const description =
+  "Neev Jain is a Boston University computer engineering student. Explore machine learning and full-stack projects in fraud detection, code review, and Formula 1 forecasting.";
 
-  return {
-    metadataBase: base,
-    title: "Neev Jain | ML & Full-Stack Engineer",
-    description:
-      "Boston University Computer Engineering student building machine learning tools and full-stack applications. Seeking Summer 2027 AI/ML and software engineering internships.",
-    openGraph: {
-      title: "Neev Jain | ML & Full-Stack Engineer",
-      description: "Machine learning projects, full-stack applications, and the evidence behind them. Boston University. Summer 2027 internship candidate.",
-      type: "website",
-      images: [
-        {
-          url: new URL("/og.png", base),
-          width: 1731,
-          height: 909,
-          alt: "Neev Jain - ML & Full-Stack Engineer portfolio",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Neev Jain | ML & Full-Stack Engineer",
-      description: "Machine learning projects, full-stack applications, and the evidence behind them. Boston University. Summer 2027 internship candidate.",
-      images: [new URL("/og.png", base)],
-    },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "Neev Jain",
+    type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1731,
+        height: 909,
+        alt: "Neev Jain's machine learning and full-stack engineering portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
+  },
+};
+
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${siteUrl}/`,
+  mainEntity: {
+    "@type": "Person",
+    name: "Neev Jain",
+    image: `${siteUrl}/neev-jain.jpeg`,
+    sameAs: [
+      "https://github.com/neevj2006",
+      "https://www.linkedin.com/in/neevj2006",
+    ],
+  },
+};
 
 export default function RootLayout({
   children,
@@ -57,6 +66,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }}
+        />
         {children}
       </body>
     </html>

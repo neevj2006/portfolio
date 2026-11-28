@@ -3,9 +3,8 @@ import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("is a native Next.js App Router project with Anime.js", async () => {
-  const [page, layout, packageJson, nextConfig] = await Promise.all([
+  const [page, packageJson, nextConfig] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
     readFile(new URL("../next.config.ts", import.meta.url), "utf8"),
   ]);
@@ -14,7 +13,6 @@ test("is a native Next.js App Router project with Anime.js", async () => {
   assert.match(page, /from "animejs"/);
   assert.match(page, /animate\("/);
   assert.match(page, /stagger\(/);
-  assert.match(layout, /from "next\/headers"/);
   assert.match(packageJson, /"dev": "next dev"/);
   assert.match(packageJson, /"build": "next build"/);
   assert.match(packageJson, /"animejs":/);
@@ -61,4 +59,16 @@ test("uses the supplied student positioning and curated project lineup", async (
     access(new URL("../public/Resume-FullStack.pdf", import.meta.url)),
     access(new URL("../public/og.png", import.meta.url)),
   ]);
+});
+
+test("publishes the preferred URL and crawl files in the production build", async () => {
+  const [html, robots, sitemap] = await Promise.all(
+    ["index.html", "robots.txt.body", "sitemap.xml.body"].map((file) =>
+      readFile(new URL(`../.next/server/app/${file}`, import.meta.url), "utf8"),
+    ),
+  );
+  assert.match(html, /<link rel="canonical" href="https:\/\/neevjain\.dev\/?"\/>/);
+  assert.ok(html.includes('"@type":"ProfilePage"'));
+  assert.ok(robots.includes("Sitemap: https://neevjain.dev/sitemap.xml"));
+  assert.ok(sitemap.includes("<loc>https://neevjain.dev/</loc>"));
 });
