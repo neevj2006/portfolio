@@ -8,28 +8,28 @@ const featuredProjects = [
   {
     title: "DevRelay",
     result: "Outage detection in under an hour at SeamsFriendly",
-    description: "I built a monitoring and incident-response app with live status pages. Deduplicated emails and signed webhooks address repeat alerts and notification integrity; a previous outage had gone unnoticed for 12 hours.",
+    description: "A multi-tenant monitoring and incident-response app for HTTP, TLS, and DNS, with live status pages, deduplicated emails, and signed webhooks. At SeamsFriendly it enabled outage detection in under an hour after a prior outage went unnoticed for 12 hours.",
     githubHref: "https://github.com/neevj2006/DevRelay",
     demoHref: "https://devrelay-delta.vercel.app/"
   },
   {
     title: "TransitPulse",
     result: "74% Redis cache hit rate",
-    description: "I built an MBTA app for routes, arrivals, and transfer risk. When live feeds go stale, it falls back to schedules and makes the data source clear, so riders can judge the arrival information.",
+    description: "An MBTA progressive web app with a FastAPI backend, versioned GTFS imports, and live feeds polled every 60 seconds. It falls back to schedules when live feeds are stale and reports delay percentiles, on-time performance, and missed-transfer risk. The Redis cache hit rate reached 74%. Lighthouse measured a 1.0s First Contentful Paint and 0.006 Cumulative Layout Shift.",
     githubHref: "https://github.com/neevj2006/TransitPulse",
     demoHref: "https://transit-pulse-web.vercel.app"
   },
   {
     title: "SpecGuard",
     result: "Used by three companies for about 30 pull requests a week",
-    description: "I built a tool that reviews pull requests against written requirements. Syntax-aware retrieval and source-citation validation keep findings tied to verifiable code; it abstains when evidence is missing.",
+    description: "A pull request review tool adopted by three companies, with a GitHub App, CLI, and Next.js workspace. It checks changes against editable requirements and validates source citations using syntax-aware chunks and hybrid BM25 and vector retrieval. Review history, notes, and JSON exports preserve an audit trail.",
     githubHref: "https://github.com/neevj2006/SpecGuard",
     demoHref: undefined
   },
   {
     title: "FraudGraph",
     result: "33% precision on the top 100 alerts",
-    description: "I built a fraud-investigation workbench with model-ranked alerts and shared-entity graphs. Chronological splits separate training from later transactions, while case histories and exports make analyst decisions auditable.",
+    description: "A fraud investigation workbench for 590,000 IEEE-CIS transactions. The model reached 33% precision on the top 100 alerts. Analysts can trace connections through shared-entity graphs, record decisions in access-controlled cases, and export an audit trail.",
     githubHref: "https://github.com/neevj2006/FraudGraph",
     demoHref: undefined
   }
@@ -38,17 +38,17 @@ const featuredProjects = [
 const archiveProjects = [
   {
     name: "F1 Race Predictor",
-    detail: "I built a race-forecasting pipeline with 10,000 simulations per race. Separating model selection from five held-out races kept evaluation independent; mean finish-position error was 2.84 positions.",
+    detail: "A Formula 1 forecasting pipeline built on 81 races, 1,640 driver-race records, and 29 features. It runs 10,000 Monte Carlo simulations per race to estimate finish order and win, podium, top-10, and DNF probabilities. On five held-out 2026 races, the post-qualifying model reached 0.754 mean Spearman correlation and a mean absolute error of 2.84 positions.",
     githubHref: "https://github.com/neevj2006/F1_Race_Predictor"
   },
   {
     name: "Gideon",
-    detail: "I built a Windows voice and CLI assistant around a quantized 1.5B-parameter local model. An HMAC-SHA256-secured Android bridge authenticates commands between devices.",
+    detail: "A Windows personal assistant with voice and command-line interfaces, direct command handling, reminders, and SQLite storage. Uses a quantized 1.5B-parameter local LLM through Ollama and an Android bridge secured with HMAC-SHA256, with optional OpenAI or OpenRouter fallback. Runs locally; setup is in the repository.",
     githubHref: "https://github.com/neevj2006/Gideon"
   },
   {
     name: "Vehicle Speed Detection",
-    detail: "I built a video workflow to track vehicles and estimate their speed. A perspective-based pixel-to-meter conversion accounts for changing scale across the frame; the workflow runs in Google Colab.",
+    detail: "A recorded-video workflow using YOLOv8, DeepSORT, and OpenCV to detect and track vehicles, then estimate speed from pixel displacement and a perspective-based pixel-to-meter conversion. Built for Google Colab.",
     githubHref: "https://github.com/neevj2006/Vehicle_Speed_Detection"
   }
 ];
@@ -252,7 +252,6 @@ export default function Home() {
 
       <footer>
         <span>© 2026 Neev Jain</span>
-        <span>Computer Engineering at BU. Code and results linked above.</span>
         <div className="footer-links">
           <a href="https://github.com/neevj2006" target="_blank" rel="noopener noreferrer">GitHub <ArrowIcon /></a>
           <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
