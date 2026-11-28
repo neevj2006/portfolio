@@ -79,10 +79,6 @@ section { scroll-margin-top: 7rem; }
 .timeline-date, .timeline article span { font-size: .85rem; color: var(--paper); }
 .timeline h3 { margin: .5rem 0 0; font-size: 1.15rem; }
 .timeline p { margin-bottom: 0; }
-.credentials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.credentials article span { color: var(--paper); font-size: .8rem; }
-.credentials article h3 { font-size: 1rem; margin: .5rem 0; }
-.credentials article p { font-size: .85rem; margin-bottom: 0; }
 .contact-section { padding-block: 3rem; border-top: 1px solid var(--line); }
 .contact-section h2 { margin-bottom: .75rem; }
 .contact-email { display: inline-flex; gap: .5rem; color: var(--accent); overflow-wrap: anywhere; }
@@ -109,8 +105,6 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1r
   .archive-row { grid-template-columns: 1fr auto; gap: .75rem; }
   .archive-row p { grid-column: 1 / -1; grid-row: 2; }
   .timeline article { grid-template-columns: 1fr; gap: .75rem; }
-  .credentials { grid-template-columns: 1fr 1fr; }
-  .credentials > div { grid-column: 1 / -1; }
 }
 @media (max-width: 380px) {
   .hero-proof { grid-template-columns: 1fr; }

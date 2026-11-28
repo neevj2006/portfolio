@@ -41,7 +41,7 @@ test("uses the supplied student positioning and curated project lineup", async (
   assert.match(page, /SpecGuard/);
   assert.match(page, /TransitPulse/);
   assert.match(page, /https:\/\/github\.com\/neevj2006/);
-  assert.match(page, /Engineering practices/);
+  assert.doesNotMatch(page, /Engineering practices/);
   assert.match(page, /SportsExcitement/);
   assert.match(page, /B\.S\. Computer Engineering/);
   assert.match(page, /Summer 2027/);

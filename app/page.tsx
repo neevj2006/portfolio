@@ -230,12 +230,6 @@ export default function Home() {
             <p>Machine learning concentration. GPA: 3.7/4.0. Dean&apos;s List.</p>
           </article>
         </div>
-        <div className="credentials">
-          <div><span className="eyebrow">Engineering practices</span></div>
-          <article><span>Evaluation</span><h3>Report the limits</h3><p>Chronological test splits and scoped benchmark claims.</p></article>
-          <article><span>Evidence</span><h3>Make work reviewable</h3><p>Source code, setup steps, and documented results.</p></article>
-          <article><span>Reliability</span><h3>Test the failure paths</h3><p>Unit, integration, and browser checks.</p></article>
-        </div>
       </section>
 
       <section className="contact-section" id="contact">
